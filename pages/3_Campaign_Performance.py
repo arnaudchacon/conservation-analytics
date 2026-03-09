@@ -231,8 +231,7 @@ with col4:
     layout_sc["xaxis"] = dict(**PLOTLY_LAYOUT["xaxis"], title="Conversion Rate (%)")
     layout_sc["yaxis"] = dict(**PLOTLY_LAYOUT["yaxis"], title="ROI (%)")
     layout_sc["legend"] = dict(**PLOTLY_LAYOUT["legend"], orientation="v",
-                                yanchor="top", y=1, xanchor="left", x=0,
-                                font=dict(size=9))
+                                yanchor="top", y=1, xanchor="left", x=0)
     fig_scatter.update_layout(**layout_sc)
     st.plotly_chart(fig_scatter, use_container_width=True, config={"displayModeBar": False})
 

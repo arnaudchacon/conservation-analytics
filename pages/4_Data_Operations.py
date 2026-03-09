@@ -266,92 +266,64 @@ with col6:
 
 # ── ETL / Process workflow visual ─────────────
 st.markdown("<div style='height:1.5rem'></div>", unsafe_allow_html=True)
-st.markdown("""
-<div class="section-header">
-    <div class="section-tag">Workflow</div>
-    <h2 class="section-title" style="font-size:1.2rem !important;">
-        Data Pipeline Architecture
-    </h2>
-    <p class="section-desc">
-        Simplified view of the CRM data flow — from source systems through transformation
-        to reporting outputs.
-    </p>
-</div>
-""", unsafe_allow_html=True)
 
 st.markdown("""
-<div class="chart-card">
-<div style="padding: 1.5rem 0; overflow-x: auto;">
-<div style="display:flex; align-items:center; justify-content:space-between;
-            gap:0.5rem; min-width:700px;">
-
-    <!-- Sources -->
-    <div style="display:flex;flex-direction:column;gap:0.75rem;flex:0 0 auto;width:130px;">
-        <div style="background:#1A2A1A;border:1px solid #10B981;border-radius:10px;
-                    padding:0.6rem 0.75rem;font-size:0.78rem;color:#10B981;text-align:center;">
-            🏦 Bank Files<br><span style="color:#6B7280;font-size:0.68rem">Daily CSV</span>
-        </div>
-        <div style="background:#1A2A1A;border:1px solid #10B981;border-radius:10px;
-                    padding:0.6rem 0.75rem;font-size:0.78rem;color:#10B981;text-align:center;">
-            🌐 Online Forms<br><span style="color:#6B7280;font-size:0.68rem">API / Webhook</span>
-        </div>
-        <div style="background:#1A2A1A;border:1px solid #10B981;border-radius:10px;
-                    padding:0.6rem 0.75rem;font-size:0.78rem;color:#10B981;text-align:center;">
-            📞 Telemarketing<br><span style="color:#6B7280;font-size:0.68rem">Batch Import</span>
-        </div>
-    </div>
-
-    <!-- Arrow -->
-    <div style="color:#374151;font-size:1.5rem;flex:0 0 auto;">→</div>
-
-    <!-- ETL -->
-    <div style="background:#111827;border:1px solid #3B82F6;border-radius:12px;
-                padding:1rem;flex:0 0 auto;width:140px;text-align:center;">
-        <div style="font-size:0.8rem;font-weight:600;color:#3B82F6;margin-bottom:0.4rem;">
-            ⚙️ ETL Layer
-        </div>
-        <div style="font-size:0.7rem;color:#6B7280;line-height:1.5;">
-            Validation<br>Deduplication<br>Coding<br>Enrichment
-        </div>
-    </div>
-
-    <!-- Arrow -->
-    <div style="color:#374151;font-size:1.5rem;flex:0 0 auto;">→</div>
-
-    <!-- CRM -->
-    <div style="background:#111827;border:2px solid #10B981;border-radius:12px;
-                padding:1rem;flex:0 0 auto;width:140px;text-align:center;">
-        <div style="font-size:0.8rem;font-weight:600;color:#10B981;margin-bottom:0.4rem;">
-            🗄️ CRM Database
-        </div>
-        <div style="font-size:0.7rem;color:#6B7280;line-height:1.5;">
-            Salesforce /<br>Custom DB<br>SQL Server
-        </div>
-    </div>
-
-    <!-- Arrow -->
-    <div style="color:#374151;font-size:1.5rem;flex:0 0 auto;">→</div>
-
-    <!-- Outputs -->
-    <div style="display:flex;flex-direction:column;gap:0.75rem;flex:0 0 auto;width:140px;">
-        <div style="background:#1A1A2A;border:1px solid #8B5CF6;border-radius:10px;
-                    padding:0.6rem 0.75rem;font-size:0.78rem;color:#8B5CF6;text-align:center;">
-            📊 PowerBI Dashboards
-        </div>
-        <div style="background:#1A1A2A;border:1px solid #8B5CF6;border-radius:10px;
-                    padding:0.6rem 0.75rem;font-size:0.78rem;color:#8B5CF6;text-align:center;">
-            📋 Weekly Reports
-        </div>
-        <div style="background:#1A1A2A;border:1px solid #8B5CF6;border-radius:10px;
-                    padding:0.6rem 0.75rem;font-size:0.78rem;color:#8B5CF6;text-align:center;">
-            📧 Marketing Lists
-        </div>
-    </div>
-
-</div>
-</div>
-</div>
+<div class="section-tag" style="margin-bottom:0.4rem;">Workflow</div>
+<div class="section-title" style="font-size:1.2rem;font-weight:700;color:#F9FAFB;
+     letter-spacing:-0.02em;margin-bottom:0.4rem;">Data Pipeline Architecture</div>
+<p class="section-desc">Simplified view of the CRM data flow — from source systems through
+transformation to reporting outputs.</p>
 """, unsafe_allow_html=True)
+
+st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
+
+# Use native Streamlit columns — reliable rendering, no markdown parser issues
+_node = lambda label, sub, bg, border: (
+    f'<div style="background:{bg};border:1px solid {border};border-radius:10px;'
+    f'padding:0.65rem 0.5rem;font-size:0.78rem;color:{border};text-align:center;'
+    f'margin-bottom:0.5rem;line-height:1.4;">'
+    f'{label}<br><span style="color:#6B7280;font-size:0.68rem">{sub}</span></div>'
+)
+_arrow = '<div style="font-size:1.8rem;color:#374151;text-align:center;padding-top:1.5rem;">→</div>'
+_mid   = lambda icon, title, items, border: (
+    f'<div style="background:#111827;border:1px solid {border};border-radius:12px;'
+    f'padding:1rem 0.75rem;text-align:center;height:100%;">'
+    f'<div style="font-size:0.85rem;font-weight:600;color:{border};margin-bottom:0.5rem;">{icon} {title}</div>'
+    f'<div style="font-size:0.72rem;color:#6B7280;line-height:1.7;">' + "<br>".join(items) + "</div></div>"
+)
+
+c1, c2, c3, c4, c5, c6, c7 = st.columns([2, 0.4, 1.8, 0.4, 1.8, 0.4, 2])
+
+with c1:
+    st.markdown(
+        _node("🏦 Bank Files",   "Daily CSV",    "#1A2A1A", "#10B981") +
+        _node("🌐 Online Forms", "API / Webhook","#1A2A1A", "#10B981") +
+        _node("📞 Telemarketing","Batch Import", "#1A2A1A", "#10B981"),
+        unsafe_allow_html=True,
+    )
+with c2:
+    st.markdown(_arrow, unsafe_allow_html=True)
+with c3:
+    st.markdown(
+        _mid("⚙️", "ETL Layer", ["Validation", "Deduplication", "Coding", "Enrichment"], "#3B82F6"),
+        unsafe_allow_html=True,
+    )
+with c4:
+    st.markdown(_arrow, unsafe_allow_html=True)
+with c5:
+    st.markdown(
+        _mid("🗄️", "CRM Database", ["Salesforce /", "Custom DB", "SQL Server"], "#10B981"),
+        unsafe_allow_html=True,
+    )
+with c6:
+    st.markdown(_arrow, unsafe_allow_html=True)
+with c7:
+    st.markdown(
+        _node("📊 PowerBI Dashboards", "Live reports", "#1A1A2A", "#8B5CF6") +
+        _node("📋 Weekly Reports",     "Ops summaries","#1A1A2A", "#8B5CF6") +
+        _node("📧 Marketing Lists",    "Segmentation", "#1A1A2A", "#8B5CF6"),
+        unsafe_allow_html=True,
+    )
 
 st.markdown("""
 <div class="insight-box">

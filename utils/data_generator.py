@@ -167,8 +167,9 @@ def generate_member_data(n: int = 8500, seed: int = 42):
     cancel_dates = []
     for i, (jd, a) in enumerate(zip(join_dates, active)):
         if not a:
-            max_d = (datetime(2024, 12, 31) - jd).days
-            cancel_offset = int(rng.uniform(90, max_d))
+            max_d = max((datetime(2024, 12, 31) - jd).days, 91)
+            low_d  = min(90, max_d - 1)
+            cancel_offset = int(rng.uniform(low_d, max_d))
             cancel_dates.append(jd + timedelta(days=cancel_offset))
         else:
             cancel_dates.append(None)
